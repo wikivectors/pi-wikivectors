@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.1] - 2026-12-15
+
+- Fixed `WIKIVECTORS_KEY` primary / `WIKIVECTORS_API_KEY` fallback precedence when `WIKIVECTORS_KEY` is blank, and trimmed matching quotes both before and after `Bearer `.
+
 ## [0.1.0] - 2026-12-15
 
 - Initial release of the official Pi Coding Agent package for WikiVectors.

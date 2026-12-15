@@ -22,6 +22,7 @@ test("normalizeApiKey strips whitespace, quotes, and Bearer prefix", () => {
   assert.equal(normalizeApiKey(' "Bearer wv_example_token_123" '), "wv_example_token_123")
   assert.equal(normalizeApiKey("bearer wv_example_token_456"), "wv_example_token_456")
   assert.equal(normalizeApiKey("'wv_example_token_789'"), "wv_example_token_789")
+  assert.equal(normalizeApiKey('Bearer "wv_example_quoted"'), "wv_example_quoted")
 })
 
 test("buildMcpServerConfig defaults to OAuth Streamable HTTP endpoint", () => {
@@ -32,7 +33,7 @@ test("buildMcpServerConfig defaults to OAuth Streamable HTTP endpoint", () => {
   assert.equal(cfg.exposure, undefined)
 })
 
-test("buildMcpServerConfig uses WIKIVECTORS_API_KEY or WIKIVECTORS_KEY for direct auth", () => {
+test("buildMcpServerConfig uses WIKIVECTORS_KEY > WIKIVECTORS_API_KEY for direct auth", () => {
   const cfg1 = buildMcpServerConfig({ WIKIVECTORS_API_KEY: "Bearer wv_example_1" })
   assert.equal(cfg1.url, DIRECT_MCP_URL)
   assert.deepEqual(cfg1.headers, { Authorization: "Bearer wv_example_1" })
@@ -40,6 +41,18 @@ test("buildMcpServerConfig uses WIKIVECTORS_API_KEY or WIKIVECTORS_KEY for direc
   const cfg2 = buildMcpServerConfig({ WIKIVECTORS_KEY: '"wv_example_2"' })
   assert.equal(cfg2.url, DIRECT_MCP_URL)
   assert.deepEqual(cfg2.headers, { Authorization: "Bearer wv_example_2" })
+
+  const cfg3 = buildMcpServerConfig({
+    WIKIVECTORS_KEY: "wv_primary",
+    WIKIVECTORS_API_KEY: "wv_alias",
+  })
+  assert.deepEqual(cfg3.headers, { Authorization: "Bearer wv_primary" })
+
+  const cfg4 = buildMcpServerConfig({
+    WIKIVECTORS_KEY: "   ",
+    WIKIVECTORS_API_KEY: 'Bearer "wv_fallback"',
+  })
+  assert.deepEqual(cfg4.headers, { Authorization: "Bearer wv_fallback" })
 })
 
 test("buildMcpServerConfig supports keyless mode via WIKIVECTORS_KEYLESS", () => {

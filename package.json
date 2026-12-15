@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "pi-wikivectors",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Official Pi Coding Agent package for WikiVectors: current English Wikipedia over MCP (OAuth, API key, or keyless), bundled Agent Skill, and five /wiki-* slash commands.",
   "type": "module",
   "license": "MIT",
